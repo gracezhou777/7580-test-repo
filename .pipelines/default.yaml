@@ -1,17 +1,50 @@
 pipeline:
-  name: demo-quick
-  description: Quick pipeline for feature branch
+  name: demo-pipeline-quick
+  description: A valid sample pipeline for tc-cicd
 
-stages: [build, test]
+stages:
+  - build
+  - test
+  - docs
 
-build-app:
+# ---------- build stage ----------
+compile:
   stage: build
   image: alpine:3.20
-  script: "echo quick build"
+  script:
+    - echo "Compiling sources..."
+    - mkdir -p build
+    - echo "binary" > build/app.bin
 
+package:
+  stage: build
+  image: alpine:3.20
+  needs: ["compile"]
+  script:
+    - echo "Packaging artifact..."
+    - tar -czf dist.tgz build
+
+# ---------- test stage ----------
 unit-test:
   stage: test
   image: alpine:3.20
-  needs: [build-app]
   script:
-    - echo "quick test"
+    - echo "Running unit tests..."
+    - echo "OK"
+
+integration-test:
+  stage: test
+  image: alpine:3.20
+  needs: ["unit-test"]
+  script:
+    - echo "Running integration tests..."
+    - echo "OK"
+
+# ---------- docs stage ----------
+generate-docs:
+  stage: docs
+  image: alpine:3.20
+  script:
+    - echo "Generating docs..."
+    - mkdir -p docs
+    - echo "# Docs" > docs/index.md
