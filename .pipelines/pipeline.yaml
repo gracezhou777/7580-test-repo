@@ -1,27 +1,17 @@
 pipeline:
-  name: demo
-  description: Full pipeline on main
+  name: demo-quick
+  description: Quick pipeline for feature branch
 
-stages: [build, test, docs]
+stages: [build, test]
 
 build-app:
   stage: build
   image: alpine:3.20
-  script:
-    - echo "build step"
-    - ls -la
+  script: "echo quick build"
 
 unit-test:
   stage: test
   image: alpine:3.20
   needs: [build-app]
   script:
-    - echo "run unit tests"
-    - echo "OK"
-
-gen-docs:
-  stage: docs
-  image: alpine:3.20
-  needs: [unit-test]
-  script:
-    - echo "generate docs"
+    - echo "quick test"
