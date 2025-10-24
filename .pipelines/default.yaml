@@ -1,6 +1,6 @@
 pipeline:
   name: demo-pipeline
-  description: A valid sample pipeline for tc-cicd
+  description: A valid sample pipeline for tc-cicd (single-container per job)
 
 stages:
   - build
@@ -8,21 +8,16 @@ stages:
   - docs
 
 # ---------- build stage ----------
-compile:
+build-app:
   stage: build
   image: alpine:3.20
   script:
     - echo "Compiling sources..."
     - mkdir -p build
     - echo "binary" > build/app.bin
-
-package:
-  stage: build
-  image: alpine:3.20
-  needs: ["compile"]
-  script:
     - echo "Packaging artifact..."
     - tar -czf dist.tgz build
+    - ls -l
 
 # ---------- test stage ----------
 unit-test:
